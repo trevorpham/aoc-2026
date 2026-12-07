@@ -2,7 +2,8 @@ from pathlib import Path
 from math import sqrt
 from collections import deque
 
-# Find the middle vertex by performing BFS on each vertex
+# 2026 Day 6 Part 1
+# Solution: Find the middle vertex by performing BFS on each vertex
 # until one is found that is located a distance of at most
 # the Manhattan distance from the center to any corner (sqrt(num_vertex) - 1)
 # Time: O(V^2) with |E| < 4|V|
@@ -36,7 +37,7 @@ for line in input:
         adj.setdefault(current_id, []).append(neighbor)
         adj.setdefault(neighbor.id, []).append(current)
 
-# returns True if distance from a starting light to any other
+# BFS. returns True if distance from a starting light to any other
 # light does not exceed max_distance
 def is_within_distance(
         V: dict[int, Vertex],
@@ -66,3 +67,4 @@ for id in lights:
     v: Vertex = lights[id]
     if is_within_distance(V=lights, adj=adj, start=v, max_distance=max_distance):
         print(f"Found center vertex with id {v.id}")
+        break
