@@ -1,7 +1,5 @@
-from math import isqrt
-
 # 2026 Day 8 Part 1
-# Solution: Write out the whole string until long enough then read the
+# Solution: Append suffixes until long enough then read the
 # desired substring.
 
 seed: str = "pwbtjcvn"
