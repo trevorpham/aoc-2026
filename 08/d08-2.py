@@ -21,18 +21,18 @@ from math import sqrt, ceil
 # position of its source recursively while accounting for the string reversal
 # operation until we reach an index within the original seed.
 
-def triangular_row(i: int, offset: int) -> int:
+def nth_triangle_num(i: int, offset: int) -> int:
     i_: int = i - offset + 1 # compensate for 0-based indexing
     return ceil((sqrt(8*i_ + 1) - 1) / 2)
 
 def src(i: int, offset: int) -> int:
     if i < offset: return i
-    # find the triangular row the source index lives in and the row's upper bound
-    row: int  = triangular_row(i, offset)
-    ub:  int  = ((row)*(row+1) // 2) + offset - 1
-    # then offset row by i's reverse relative position in its triangular 
-    # row to recover the source index. again compensate for 0-based indexing.
-    src_: int = row + ub - i - 1
+    # the triangle number index i belongs to is the lower index bound of i's source
+    lb_src: int  = nth_triangle_num(i, offset)
+    ub_dst: int  = ((lb_src)*(lb_src+1) // 2) + offset - 1
+    # then offset lb_src by i's mirrored relative position in its segment
+    # to recover the source index. again compensate for 0-based indexing.
+    src_: int = lb_src + ub_dst - i - 1
     return src(src_, offset)
 
 def main() -> None:
